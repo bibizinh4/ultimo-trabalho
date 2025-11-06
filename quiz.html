@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz da Pele</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Quiz da Pele</h1>
+
+    <img
+      src="imagem 2.jpg"
+      alt="Rotina de cuidados com a pele"
+      class="imagem-quiz"
+    />
+
+    <form id="quizForm" aria-labelledby="quizTitle">
+      <fieldset>
+        <legend>1. O que mais te incomoda na pele?</legend>
+        <label><input type="radio" name="questao1" value="rugas"> Rugas</label><br>
+        <label><input type="radio" name="questao1" value="espinhas"> Espinhas</label><br>
+        <label><input type="radio" name="questao1" value="manchas"> Manchas</label><br>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Como está sua pele atualmente?</legend>
+        <label><input type="radio" name="questao2" value="oleosa"> Oleosa</label><br>
+        <label><input type="radio" name="questao2" value="seca"> Seca</label><br>
+        <label><input type="radio" name="questao2" value="mista"> Mista</label><br>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Qual seu objetivo principal?</legend>
+        <label><input type="radio" name="questao3" value="rejuvenescer"> Rejuvenescer</label><br>
+        <label><input type="radio" name="questao3" value="acabar-acne"> Acabar com acne</label><br>
+        <label><input type="radio" name="questao3" value="clarear"> Clarear manchas</label><br>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Você costuma usar protetor solar?</legend>
+        <label><input type="radio" name="questao4" value="sim"> Sim</label><br>
+        <label><input type="radio" name="questao4" value="nao"> Não</label><br>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Sua pele tem alguma sensibilidade?</legend>
+        <label><input type="radio" name="questao5" value="sim"> Sim</label><br>
+        <label><input type="radio" name="questao5" value="nao"> Não</label><br>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Qual sua faixa etária?</legend>
+        <label><input type="radio" name="questao6" value="menor18"> Menor de 18 anos</label><br>
+        <label><input type="radio" name="questao6" value="18a30"> Entre 18 e 30 anos</label><br>
+        <label><input type="radio" name="questao6" value="31a50"> Entre 31 e 50 anos</label><br>
+        <label><input type="radio" name="questao6" value="maior50"> Acima de 50 anos</label><br>
+      </fieldset>
+
+      <fieldset>
+        <legend>7. Como é sua rotina de cuidados com a pele?</legend>
+        <label><input type="radio" name="questao7" value="nenhuma"> Não cuido</label><br>
+        <label><input type="radio" name="questao7" value="basica"> Uso sabonete e protetor</label><br>
+        <label><input type="radio" name="questao7" value="completa"> Limpo, hidrato e protejo diariamente</label><br>
+      </fieldset>
+
+      <button type="button" class="btn" onclick="mostrarResultado()">Ver resultado</button>
+    </form>
+
+    <div id="resultado" style="margin-top:20px;"></div>
+  </main>
+
+  <script>
+    function mostrarResultado() {
+      const q1 = document.querySelector('input[name="questao1"]:checked');
+      const q2 = document.querySelector('input[name="questao2"]:checked');
+      const q3 = document.querySelector('input[name="questao3"]:checked');
+      const q4 = document.querySelector('input[name="questao4"]:checked');
+      const q5 = document.querySelector('input[name="questao5"]:checked');
+      const q6 = document.querySelector('input[name="questao6"]:checked');
+      const q7 = document.querySelector('input[name="questao7"]:checked');
+
+      if (!q1 || !q2 || !q3 || !q4 || !q5 || !q6 || !q7) {
+        alert("Responda todas as perguntas!");
+        return;
+      }
+
+      let resultado = "";
+
+      if (q1.value === "rugas" || q3.value === "rejuvenescer") {
+        resultado = "Tratamento indicado: Ultrassom Microfocado ou Botox.";
+      } else if (q1.value === "espinhas" || q3.value === "acabar-acne") {
+        resultado = "Tratamento indicado: Limpeza de pele + Peeling.";
+      } else if (q1.value === "manchas" || q3.value === "clarear") {
+        resultado = "Tratamento indicado: Peeling químico ou Luz Pulsada.";
+      }
+
+      if (q4.value === "nao") {
+        resultado += " ⚠️ Recomendamos usar protetor solar diariamente.";
+      }
+
+      if (q5.value === "sim") {
+        resultado += " ⚠️ Procure tratamentos voltados para peles sensíveis.";
+      }
+
+      if (q6.value === "maior50") {
+        resultado += " 🧓 Tratamentos suaves são ideais para peles maduras.";
+      }
+
+      if (q7.value === "nenhuma") {
+        resultado += " 💡 Comece com uma rotina básica: limpeza + hidratação + proteção.";
+      }
+
+      if (resultado === "") {
+        resultado = "Resultado não conclusivo. Consulte um especialista.";
+      }
+
+      // Salva o resultado e redireciona
+      localStorage.setItem("resultadoQuiz", resultado);
+      window.location.href = "resultado.html";
+    }
+  </script>
+</body>
+</html>

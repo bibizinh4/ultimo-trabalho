@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resultado do Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Resultado do Quiz</h1>
+
+    <img
+      src="imagem 3.jpg"
+      alt="Estética e bem-estar"
+      class="imagem-resultado"
+    />
+
+    <div id="resultadoFinal" class="resultado-texto"></div>
+
+    <br />
+    <a class="btn" href="index.html">Voltar ao início</a>
+  </main>
+
+  <script>
+    const resultado = localStorage.getItem("resultadoQuiz");
+    const el = document.getElementById("resultadoFinal");
+
+    if (resultado) {
+      el.textContent = resultado;
+    } else {
+      el.textContent = "Nenhum resultado encontrado. Faça o quiz antes.";
+    }
+  </script>
+</body>
+</html>
